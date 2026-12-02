@@ -68,6 +68,8 @@ public final class MMGeometryBridge {
 		final Map<String, String> parents = new LinkedHashMap<>();
 
 		final Set<String> mirrorBones = new LinkedHashSet<>();
+
+		final Set<String> flipDown = new LinkedHashSet<>();
 	}
 
 	static final class Manifest {
@@ -137,6 +139,7 @@ public final class MMGeometryBridge {
 					}
 				}
 				case "mirror" -> entry.mirrorBones.addAll(List.of(split(value)));
+				case "flip-down" -> entry.flipDown.addAll(List.of(split(value)));
 				case "bones" -> {
 					for (String pair : split(value)) {
 						int eq = pair.indexOf('=');
@@ -302,6 +305,7 @@ public final class MMGeometryBridge {
 
 				for (Map.Entry<String, List<String>> art : entry.textures.entrySet()) {
 					byte[] image = archive.get(art.getKey().toLowerCase(Locale.ROOT));
+					if (!entry.flipDown.isEmpty()) image = flipDownFaces(image, bones, entry);
 					for (String path : art.getValue()) write(new File(packDir, path), image);
 				}
 				write(new File(packDir, "assets/creatures/models/entity/" + entry.id + ".json"),
@@ -360,6 +364,33 @@ public final class MMGeometryBridge {
 		composedCount = result.composed.size();
 		skippedCount = result.skipped.size();
 		problems = result.problems;
+	}
+
+	static byte[] flipDownFaces(byte[] png, List<Bone> bones, ModelEntry entry) {
+		try {
+			java.awt.image.BufferedImage img = javax.imageio.ImageIO.read(new java.io.ByteArrayInputStream(png));
+			if (img == null) return png;
+			int sx = img.getWidth() / entry.uvWidth, sy = img.getHeight() / entry.uvHeight;
+			Set<String> done = new java.util.HashSet<>();
+			for (Bone bone : bones) {
+				if (!entry.flipDown.contains(bone.name)) continue;
+				for (Cube c : bone.cubes) {
+					int x0 = (c.u + c.depth + c.width) * sx, y0 = c.v * sy, w = c.width * sx, h = c.depth * sy;
+					if (!done.add(x0 + "," + y0 + "," + w + "," + h)) continue;
+					if (x0 + w > img.getWidth() || y0 + h > img.getHeight()) continue;
+					for (int y = 0; y < h / 2; y++) for (int x = 0; x < w; x++) {
+						int a = img.getRGB(x0 + x, y0 + y), b = img.getRGB(x0 + x, y0 + h - 1 - y);
+						img.setRGB(x0 + x, y0 + y, b);
+						img.setRGB(x0 + x, y0 + h - 1 - y, a);
+					}
+				}
+			}
+			ByteArrayOutputStream out = new ByteArrayOutputStream();
+			javax.imageio.ImageIO.write(img, "png", out);
+			return out.toByteArray();
+		} catch (IOException e) {
+			return png;
+		}
 	}
 
 	static final class Cube {

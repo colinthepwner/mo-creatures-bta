@@ -240,7 +240,39 @@ public abstract class MobAquaticBase extends MobWaterAnimal {
 
 	@Override
 	public boolean canSpawnHere() {
-		return isWaterAt(x, y, z) && super.canSpawnHere();
+		return isWaterAt(x, y, z) && (!needsOpenWater() || isOpenWater()) && super.canSpawnHere();
+	}
+
+	protected boolean needsOpenWater() {
+		return false;
+	}
+
+	private static final int OPEN_DEPTH = 6, OPEN_REACH = 12;
+
+	protected boolean isOpenWater() {
+		int bx = MathHelper.floor(x), by = MathHelper.floor(y), bz = MathHelper.floor(z);
+		int top = by;
+		while (top < by + 16 && isWaterAt(bx + 0.5, top + 1.5, bz + 0.5)) top++;
+		int dep = 0;
+		while (dep < OPEN_DEPTH && isWaterAt(bx + 0.5, top - dep + 0.5, bz + 0.5)) dep++;
+		if (dep < OPEN_DEPTH) return false;
+		for (int i = 0; i < 8; i++) {
+			double a = i * Math.PI / 4.0;
+			double px = bx + 0.5 + Math.cos(a) * OPEN_REACH, pz = bz + 0.5 + Math.sin(a) * OPEN_REACH;
+			if (!isWaterAt(px, top + 0.5, pz) || !isWaterAt(px, top - 2.5, pz)) return false;
+		}
+		return true;
+	}
+
+	@Override
+	protected void checkOnWater(boolean add_motion) {
+		if (checkAndHandleWater(add_motion)) {
+			fallDistance = 0.0F;
+			wasInWater = true;
+			remainingFireTicks = 0;
+		} else {
+			wasInWater = false;
+		}
 	}
 
 	@Override

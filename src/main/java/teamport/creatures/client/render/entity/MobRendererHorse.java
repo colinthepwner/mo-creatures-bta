@@ -71,9 +71,6 @@ public class MobRendererHorse extends MobRendererQuadrupedBase<MobHorse> {
 		bindTexture(headTexture(entity));
 		head.resetBones();
 
-		poseHead(head, entity, getHeadYaw(entity, partialTick) - getBodyYaw(entity, partialTick),
-			getHeadPitch(entity, partialTick), partialTick);
-
 		poseExtra(head, entity, getLimbSwing(entity, partialTick), getLimbYaw(entity, partialTick), partialTick);
 		return head;
 	}

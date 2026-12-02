@@ -7,11 +7,8 @@ out/
 run/
 run-server/
 
-# Editor, IDE and tooling artefacts -- never ship these
 *.orig
 
-# Asset/geometry bridge -- output is generated from a copy of the original mod that the player
-# supplies, and neither the copy nor anything extracted from it is redistributable.
 texturepacks/
 **/MoCreaturesAssets/
 mocreatures-assets.zip

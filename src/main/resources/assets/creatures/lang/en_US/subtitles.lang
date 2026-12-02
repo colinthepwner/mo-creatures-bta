@@ -1,15 +1,12 @@
-# Foxes (dun dun dun dun)
 creatures.subtitles.mob.fox=Fox bark
 creatures.subtitles.mob.fox.angry=Fox growl
 creatures.subtitles.mob.fox.death=Fox death
 creatures.subtitles.mob.fox.hurt=Fox hurt
 
-# Bears
 creatures.subtitles.mob.bear=Bear grunt
 creatures.subtitles.mob.bear.death=Bear death
 creatures.subtitles.mob.bear.hurt=Bear hurt
 
-# Birds
 creatures.subtitles.mob.bird.black=Crow hawk
 creatures.subtitles.mob.bird.blue=Blue Jay chirp
 creatures.subtitles.mob.bird.green=Parakeet chirp
@@ -17,19 +14,16 @@ creatures.subtitles.mob.bird.red=Cardinal chirp
 creatures.subtitles.mob.bird.white=Pigeon coo
 creatures.subtitles.mob.bird.yellow=Warbler chirp
 
-# Bunnies
 creatures.subtitles.mob.bunny.land=Bunny land
 creatures.subtitles.mob.bunny.lift=Bunny jump
 creatures.subtitles.mob.bunny.death=Bunny death
 creatures.subtitles.mob.bunny.hurt=Bunny hurt
 
-# Deer
 creatures.subtitles.mob.deer=Deer grunt
 creatures.subtitles.mob.deer.buck=Buck bellows
 creatures.subtitles.mob.deer.death=Deer death
 creatures.subtitles.mob.deer.hurt=Deer hurt
 
-# Big cats
 creatures.subtitles.mob.bigcat=Big cat roars
 creatures.subtitles.mob.bigcat.death=Big cat death
 creatures.subtitles.mob.bigcat.hurt=Big cat hurt
@@ -38,27 +32,22 @@ creatures.subtitles.mob.bigcat.cub.death=Cub death
 creatures.subtitles.mob.bigcat.cub.hurt=Cub hurt
 creatures.subtitles.mob.bigcat.eat=Big cat eats
 
-# Rats
 creatures.subtitles.mob.rat=Rat squeaks
 creatures.subtitles.mob.rat.death=Rat death
 creatures.subtitles.mob.rat.hurt=Rat hurt
 
-# Mice
 creatures.subtitles.mob.mouse=Mouse squeaks
 creatures.subtitles.mob.mouse.death=Mouse death
 creatures.subtitles.mob.mouse.hurt=Mouse hurt
 
-# Dolphins
 creatures.subtitles.mob.dolphin=Dolphin clicks
 creatures.subtitles.mob.dolphin.upset=Dolphin squeals
 creatures.subtitles.mob.dolphin.death=Dolphin death
 creatures.subtitles.mob.dolphin.hurt=Dolphin hurt
 
-# Ducks
 creatures.subtitles.mob.duck=Duck quacks
 creatures.subtitles.mob.duck.hurt=Duck hurt
 
-# Horses (and unicorns, and pegasi)
 creatures.subtitles.mob.horse=Horse neighs
 creatures.subtitles.mob.horse.mad=Horse squeals
 creatures.subtitles.mob.horse.eat=Horse eats
@@ -66,20 +55,17 @@ creatures.subtitles.mob.horse.pegasus=Pegasus calls
 creatures.subtitles.mob.horse.death=Horse death
 creatures.subtitles.mob.horse.hurt=Horse hurt
 
-# Kitties
 creatures.subtitles.mob.kitty=Kitty meows
 creatures.subtitles.mob.kitty.purr=Kitty purrs
 creatures.subtitles.mob.kitty.eating=Kitty eats
 creatures.subtitles.mob.kitty.death=Kitty death
 creatures.subtitles.mob.kitty.hurt=Kitty hurt
 
-# Ogres
 creatures.subtitles.mob.ogre=Ogre bellows
 creatures.subtitles.mob.ogre.destroy=Ogre smashes
 creatures.subtitles.mob.ogre.death=Ogre death
 creatures.subtitles.mob.ogre.hurt=Ogre hurt
 
-# Werewolves
 creatures.subtitles.mob.werewolf=Werewolf snarls
 creatures.subtitles.mob.werewolf.transform=Werewolf transforms
 creatures.subtitles.mob.werewolf.death=Werewolf death
@@ -87,7 +73,6 @@ creatures.subtitles.mob.werewolf.hurt=Werewolf hurt
 creatures.subtitles.mob.werewolf.human.death=Werewolf death
 creatures.subtitles.mob.werewolf.human.hurt=Werewolf hurt
 
-# Wraiths
 creatures.subtitles.mob.wraith=Wraith moans
 creatures.subtitles.mob.wraith.death=Wraith death
 creatures.subtitles.mob.wraith.hurt=Wraith hurt

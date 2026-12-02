@@ -41,7 +41,7 @@ public final class MMAssetBridge {
 	private static final String MANIFEST = "/assets/creatures/asset-bridge.properties";
 	private static final String STAMP = "bridge-source.txt";
 
-	private static final int BRIDGE_REVISION = 17;
+	private static final int BRIDGE_REVISION = 18;
 
 	private static final int MAX_NESTING = 3;
 
@@ -95,6 +95,8 @@ public final class MMAssetBridge {
 			return;
 		}
 		sourceArchive = describe(gameDir, used);
+
+		wipe(new File(packDir, "assets"));
 
 		List<String> missing = new ArrayList<>();
 		int written = 0;
@@ -574,6 +576,15 @@ public final class MMAssetBridge {
 			MoreMobs.LOGGER.warn("Asset bridge: bridged models were written but could not be reloaded ({}); "
 				+ "restart the game to see them", t.toString());
 		}
+	}
+
+	private static void wipe(File dir) {
+		File[] kids = dir.listFiles();
+		if (kids != null) for (File k : kids) {
+			if (k.isDirectory()) wipe(k);
+			else if (!k.delete()) MoreMobs.LOGGER.warn("Asset bridge: could not delete stale '{}'", k.getPath());
+		}
+		dir.delete();
 	}
 
 	private static void write(File target, byte[] bytes) throws IOException {

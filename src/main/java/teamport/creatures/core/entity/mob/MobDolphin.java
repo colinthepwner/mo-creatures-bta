@@ -535,6 +535,11 @@ public class MobDolphin extends MobAquaticBase {
 	}
 
 	@Override
+	protected boolean needsOpenWater() {
+		return true;
+	}
+
+	@Override
 	public int getMaxSpawnedInChunk() {
 		return 3;
 	}
