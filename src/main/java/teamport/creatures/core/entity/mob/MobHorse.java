@@ -117,7 +117,8 @@ public class MobHorse extends MobAnimal {
 
 	@Override
 	public String getDefaultEntityTexture() {
-		return "/assets/creatures/textures/entity/horse/0.png";
+
+		return getEntityTexture();
 	}
 
 	public boolean isHorseTamed() {

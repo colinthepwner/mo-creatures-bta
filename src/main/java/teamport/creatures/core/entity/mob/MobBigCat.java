@@ -198,7 +198,7 @@ public class MobBigCat extends MobAnimal {
 
 	@Override
 	public String getDefaultEntityTexture() {
-		return "/assets/creatures/textures/entity/bigcat_lion/0.png";
+		return "/assets/creatures/textures/entity/" + VARIANT_TEXTURES[getVariant()] + "/0.png";
 	}
 
 	public String getManeTexture() {

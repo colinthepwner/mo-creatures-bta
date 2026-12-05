@@ -24,11 +24,6 @@ public class MobHorseUnicorn extends MobHorse {
 	}
 
 	@Override
-	public String getDefaultEntityTexture() {
-		return "/assets/creatures/textures/entity/horse/3.png";
-	}
-
-	@Override
 	protected int annoyanceRate() {
 		return 30;
 	}

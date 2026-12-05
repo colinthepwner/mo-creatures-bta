@@ -70,6 +70,11 @@ public class MobBunny extends MobAnimal {
 			"/assets/creatures/textures/entity/bunny/" + getTextureReference() + ".png";
 	}
 
+	@Override
+	public String getDefaultEntityTexture() {
+		return "/assets/creatures/textures/entity/" + (isBunnyTamed() ? "bunny_tamed" : "bunny") + "/0.png";
+	}
+
 	public void setBunnyTamed(boolean flag) {
 		byte data = entityData.getByte(DATA_GENERIC_FLAGS);
 		if (flag) {

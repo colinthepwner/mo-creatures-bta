@@ -37,12 +37,6 @@ public class MobHorseNightmare extends MobHorse {
 	}
 
 	@Override
-	public String getDefaultEntityTexture() {
-
-		return "/assets/creatures/textures/entity/horse/2.png";
-	}
-
-	@Override
 	protected int annoyanceLimit() {
 		return 700;
 	}

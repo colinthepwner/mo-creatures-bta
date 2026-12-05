@@ -115,7 +115,7 @@ public class MobKitty extends MobAnimal {
 
 	@Override
 	public String getDefaultEntityTexture() {
-		return "/assets/creatures/textures/entity/kitty/0.png";
+		return isTamed() ? "/assets/creatures/textures/entity/kitty/tamed_0.png" : "/assets/creatures/textures/entity/kitty/0.png";
 	}
 
 	void showHeartsOrSmokeFX(boolean hearts) {

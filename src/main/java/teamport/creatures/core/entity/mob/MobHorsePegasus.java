@@ -33,11 +33,6 @@ public class MobHorsePegasus extends MobHorse {
 	}
 
 	@Override
-	public String getDefaultEntityTexture() {
-		return "/assets/creatures/textures/entity/horse/4.png";
-	}
-
-	@Override
 	public String getLivingSound() {
 		return "creatures:mob.horse.pegasus";
 	}

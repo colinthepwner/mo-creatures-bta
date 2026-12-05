@@ -19,12 +19,6 @@ public class MobHorsePack extends MobHorse {
 	}
 
 	@Override
-	public String getDefaultEntityTexture() {
-
-		return "/assets/creatures/textures/entity/horse/1.png";
-	}
-
-	@Override
 	public boolean acceptsChest() {
 		return true;
 	}

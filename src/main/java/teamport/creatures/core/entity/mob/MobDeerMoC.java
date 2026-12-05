@@ -64,7 +64,7 @@ public class MobDeerMoC extends MobAnimal {
 
 	@Override
 	public String getDefaultEntityTexture() {
-		return "/assets/creatures/textures/entity/deer/b_0.png";
+		return getEntityTexture();
 	}
 
 	@Override

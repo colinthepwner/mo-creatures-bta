@@ -94,7 +94,8 @@ public class MobWerewolf extends MobMonster {
 
 	@Override
 	public String getDefaultEntityTexture() {
-		return "/assets/creatures/textures/entity/werewolf/0.png";
+
+		return "/assets/creatures/textures/entity/" + (isTransformed() ? "werewolf_beast" : "werewolf") + "/0.png";
 	}
 
 	@Override

@@ -72,6 +72,11 @@ public class MobBear extends MobAnimal {
 			: "/assets/creatures/textures/entity/bear/" + getTextureReference() + ".png";
 	}
 
+	@Override
+	public String getDefaultEntityTexture() {
+		return "/assets/creatures/textures/entity/" + (isBearPolar() ? "bear_polar" : "bear") + "/0.png";
+	}
+
 	public String getOverlayTexture() {
 		return isBearPolar()
 			? "/assets/creatures/textures/entity/bear_polar_angry/" + getTextureReference() + ".png"

@@ -21,12 +21,6 @@ public class MobHorsePegasusBlack extends MobHorsePegasus {
 	}
 
 	@Override
-	public String getDefaultEntityTexture() {
-
-		return "/assets/creatures/textures/entity/horse/4.png";
-	}
-
-	@Override
 	public boolean acceptsChest() {
 		return true;
 	}

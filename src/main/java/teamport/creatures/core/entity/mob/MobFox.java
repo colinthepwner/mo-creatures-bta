@@ -76,6 +76,11 @@ public class MobFox extends MobAnimal {
 			"/assets/creatures/textures/entity/fox/" + getTextureReference() + ".png";
 	}
 
+	@Override
+	public String getDefaultEntityTexture() {
+		return "/assets/creatures/textures/entity/fox" + (isFoxArctic() ? "_arctic" : "") + (isFoxAngry() ? "_angry" : "") + "/0.png";
+	}
+
 	public void setFoxAngry(boolean flag) {
 		byte data = entityData.getByte(DATA_GENERIC_FLAGS);
 		if (flag) {
