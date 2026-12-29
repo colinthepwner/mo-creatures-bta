@@ -11,6 +11,8 @@ import net.minecraft.core.entity.animal.MobSquid;
 import net.minecraft.core.enums.MobCategory;
 import net.minecraft.core.world.biome.Biome;
 import net.minecraft.core.world.biome.Biomes;
+import net.minecraft.core.world.type.WorldType;
+import net.minecraft.core.world.type.nether.WorldTypeNether;
 
 import teamport.creatures.MMConfig;
 import teamport.creatures.MoreMobs;
@@ -108,7 +110,7 @@ public final class MMSpawns {
 	}
 
 	private static void applyTo(Biome biome, String key) {
-		if (isNether(key)) {
+		if (isNether(biome, key)) {
 			addMissing(biome.getSpawnableList(MobCategory.MONSTER), NETHER_MONSTERS, biome);
 			return;
 		}
@@ -144,10 +146,30 @@ public final class MMSpawns {
 		}
 	}
 
-	private static boolean isNether(String registryKey) {
-		int colon = registryKey.indexOf(':');
-		String path = colon < 0 ? registryKey : registryKey.substring(colon + 1);
-		return path.startsWith("nether.");
+	private static final java.util.Set<Biome> nether_biomes =
+		java.util.Collections.newSetFromMap(new java.util.IdentityHashMap<>());
+
+	private static boolean isNether(Biome biome, String key) {
+		String path = key.substring(key.indexOf(':') + 1);
+		if (path.startsWith("overworld.")) {
+			return false;
+		}
+		return path.startsWith("nether") || nether_biomes.contains(biome);
+	}
+
+	private static void findNetherBiomes() {
+		for (WorldType type : Registries.WORLD_TYPES) {
+			if (!(type instanceof WorldTypeNether)) {
+				continue;
+			}
+			try {
+				for (Biome b : type.allBiomes()) {
+					if (b != null) nether_biomes.add(b);
+				}
+			} catch (RuntimeException e) {
+				MoreMobs.LOGGER.warn("Spawns: couldn't ask world type '{}' for its biomes.", type, e);
+			}
+		}
 	}
 
 	private static void applyDeerReplacement(List<SpawnListEntry> creatures) {
@@ -198,6 +220,7 @@ public final class MMSpawns {
 	}
 
 	public static void sweep() {
+		findNetherBiomes();
 		int restored = 0;
 		int touched = 0;
 		for (Biome biome : Registries.BIOMES) {
