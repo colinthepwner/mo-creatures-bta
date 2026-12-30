@@ -445,6 +445,12 @@ public class MobDolphin extends MobAquaticBase {
 	}
 
 	@Override
+	public void setPassenger(Entity passenger) {
+		super.setPassenger(passenger);
+		riderControl.forget();
+	}
+
+	@Override
 	public void handleControlDirect(double x, double y, double z, float yaw) {
 		riderControl.accept(this, x, y, z, yaw);
 	}
